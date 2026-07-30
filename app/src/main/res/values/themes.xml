@@ -1,0 +1,4 @@
+<resources>
+
+    <style name="Theme.HP_WEB" parent="Theme.MaterialComponents.Light" />
+</resources>
