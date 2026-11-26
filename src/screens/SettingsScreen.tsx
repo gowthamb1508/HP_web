@@ -6,7 +6,7 @@ import {
   LuCircleHelp, LuInfo, LuLogOut, LuArrowLeft, LuChevronRight, LuShieldCheck,
   LuTrophy, LuHistory, LuCamera, LuDna, LuLanguages, LuSave, LuRotateCcw, LuStar, LuMessageSquare, LuActivity
 } from 'react-icons/lu'
-import { FaGoogle, FaApple, FaSteam, FaDiscord, FaGem } from 'react-icons/fa'
+import { FaGoogle, FaApple, FaSteam, FaDiscord } from 'react-icons/fa'
 import { useGameStore } from '../services/store'
 import { audioManager } from '../services/audio'
 import BackgroundManager from '../components/backgrounds/BackgroundManager'
@@ -18,7 +18,7 @@ interface SettingsScreenProps {
   onBack: () => void
 }
 
-type TabType = 'account' | 'gameplay' | 'hand-cricket' | 'rps' | 'graphics' | 'audio' | 'notifications' | 'social' | 'language' | 'security' | 'performance' | 'support'
+type TabType = 'account' | 'gameplay' | 'hand-cricket' | 'rps' | 'graphics' | 'audio' | 'notifications' | 'social' | 'language' | 'themes' | 'security' | 'performance' | 'support'
 
 const SettingsScreen = ({ onBack }: SettingsScreenProps) => {
   const { user, settings, updateSettings, resetProgress } = useGameStore()
@@ -306,7 +306,7 @@ const AudioSection = ({ settings, updateSettings }: any) => (
         <VolumeSlider label="Crowd Atmosphere" value={0.7} color="#EAB308" />
         <VolumeSlider label="Neural Commentary" value={0.8} color="#3B82F6" />
         <VolumeSlider label="Effects (SFX)" value={settings.sfxVolume} onChange={(_:any, v:any)=>updateSettings({sfxVolume: v/100})} color="#7C5CFF" />
-        <ToggleRow label="Mute All" desc="Silent arena mode." />
+        <ToggleRow label="Mute All" desc="Silent arena mode." checked={settings.muteAll} onChange={(checked: boolean) => updateSettings({ muteAll: checked })} />
      </div>
   </SettingsGroup>
 )
@@ -420,18 +420,18 @@ const SettingsGroup = ({ title, icon, children, className = '' }: any) => (
      <div className="flex items-center gap-5 mb-10 border-b border-white/5 pb-8">
         <span className="text-[#3A8DFF] text-3xl">{icon}</span>
         <h3 className="text-[2.2rem] font-black italic uppercase tracking-tighter text-white">{title}</h3>
-     </div>
+     </div>   
      {children}
   </div>
 )
 
-const ToggleRow = ({ label, desc, checked = false }: any) => (
+const ToggleRow = ({ label, desc, checked = false, onChange }: any) => (
   <div className="flex items-center justify-between">
      <div className="flex flex-col gap-2">
         <h4 className="text-[1.3rem] font-black italic uppercase tracking-widest text-white">{label}</h4>
         <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">{desc}</p>
      </div>
-     <Switch checked={checked} sx={{ '& .MuiSwitch-switchBase.Mui-checked': { color: '#3A8DFF' }, '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { backgroundColor: '#3A8DFF' } }} />
+     <Switch checked={checked} onChange={(_, value) => onChange?.(value)} sx={{ '& .MuiSwitch-switchBase.Mui-checked': { color: '#3A8DFF' }, '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { backgroundColor: '#3A8DFF' } }} />
   </div>
 )
 

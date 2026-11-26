@@ -53,7 +53,7 @@ const RockPaperScissors = ({ onBack }: RPSProps) => {
   const [cpuMove, setCpuMove] = useState<Move | null>(null)
   const [countdown, setCountdown] = useState<number | null>(null)
   const [roundWinner, setRoundWinner] = useState<RoundWinner | null>(null)
-  const [handPhase, setHandPhase] = useState<HandPhase>('closed')
+  const [handPhase, setHandPhase] = useState<HandPhase>('hidden')
 
   // UI FX
   const [cameraShake, setCameraShake] = useState(false)
@@ -91,7 +91,7 @@ const RockPaperScissors = ({ onBack }: RPSProps) => {
       audioManager.playSfx('click')
 
       // On 1, start shaking fists
-      if (i === 1) setHandPhase('shake')
+      if (i === 1) setHandPhase('shaking')
 
       await new Promise(r => setTimeout(r, 800))
     }
@@ -167,7 +167,7 @@ const RockPaperScissors = ({ onBack }: RPSProps) => {
 
   const handleReset = () => {
     setUserScore(0); setCpuScore(0); setRoundsPlayed(0); setDraws(0);
-    setPhase('setup'); setHandPhase('closed');
+    setPhase('setup'); setHandPhase('hidden');
     setUserMove(null); setCpuMove(null);
   }
 

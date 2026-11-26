@@ -23,13 +23,28 @@ const LoginScreen = ({ onLogin }: LoginScreenProps) => {
       joinedDate: 'October 2023',
       country: 'India',
       rank: 48,
+      clanId: null,
+      seasonPassXp: 0,
       stats: {
         gamesPlayed: 142,
         wins: 84,
         coins: 1450,
-        highScores: {}
+        highScores: {},
+        perfectSwishes: {},
+        highestCombos: {}
       },
-      achievements: []
+      inventory: [],
+      equipped: {
+        ball: null,
+        trail: null,
+        frame: null,
+        title: null,
+        arena: null,
+      },
+      questProgress: {},
+      achievements: [],
+      notifications: [],
+      dailyRewards: { lastClaimed: null, streak: 0 }
     })
     onLogin()
   }

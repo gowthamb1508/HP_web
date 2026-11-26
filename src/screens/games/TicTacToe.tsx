@@ -96,8 +96,6 @@ const TicTacToe = ({ onBack }: TicTacToeProps) => {
         player1={{ name: user?.name || "Player", avatar: user?.avatar, score: userScore }}
         player2={{ name: "HP BOT", score: cpuScore, isBot: true }}
         centerData={{ label: "MATCH", value: "3x3 GRID", subLabel: isXNext ? "YOUR TURN" : "BOT TURN" }}
-        onBack={onBack}
-        accentColor={isXNext ? "#3b82f6" : "#a855f7"}
       />
 
       <main className="relative z-10 flex flex-col items-center justify-center p-6 w-full max-w-sm mt-20">

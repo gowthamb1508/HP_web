@@ -4,16 +4,18 @@ import BubbleBackground from '../elements/BubbleBackground';
 import { motion } from 'framer-motion';
 
 interface CyberArenaProps {
-  variant?: 'normal' | 'win' | 'lose';
+  variant?: 'normal' | 'win' | 'lose' | 'dashboard';
 }
 
 const CyberArena: React.FC<CyberArenaProps> = ({ variant = 'normal' }) => {
   return (
-    <div className="fixed inset-0 z-0 overflow-hidden bg-[#050816]">
+    <div className={`fixed inset-0 z-0 overflow-hidden ${variant === 'dashboard' ? 'bg-[#0A0A0F]' : 'bg-[#050816]'}`}>
       {/* Grid Floor */}
       <div className="absolute inset-0 z-0 opacity-20 pointer-events-none"
            style={{
-             backgroundImage: 'linear-gradient(rgba(99, 102, 241, 0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(99, 102, 241, 0.2) 1px, transparent 1px)',
+             backgroundImage: variant === 'dashboard'
+               ? 'linear-gradient(rgba(0, 229, 255, 0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 0, 127, 0.16) 1px, transparent 1px)'
+               : 'linear-gradient(rgba(99, 102, 241, 0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(99, 102, 241, 0.2) 1px, transparent 1px)',
              backgroundSize: '40px 40px',
              perspective: '500px',
              transform: 'rotateX(60deg) translateY(-200px) scale(2)'
@@ -26,7 +28,7 @@ const CyberArena: React.FC<CyberArenaProps> = ({ variant = 'normal' }) => {
         minSize={60}
         maxSize={150}
         opacity={0.05}
-        color="99, 102, 241"
+        color={variant === 'dashboard' ? '0, 229, 255' : '99, 102, 241'}
       />
 
       {/* Rotating Geometric Shapes */}
@@ -36,7 +38,7 @@ const CyberArena: React.FC<CyberArenaProps> = ({ variant = 'normal' }) => {
              key={i}
              animate={{ rotate: 360 }}
              transition={{ duration: 20 + i * 10, repeat: Infinity, ease: "linear" }}
-             className="absolute border-2 border-indigo-500 rounded-full"
+             className={`absolute border-2 rounded-full ${variant === 'dashboard' ? (i % 2 === 0 ? 'border-cyan-400' : 'border-pink-500') : 'border-indigo-500'}`}
              style={{ width: 400 + i * 200, height: 400 + i * 200, borderStyle: i % 2 === 0 ? 'solid' : 'dashed' }}
            />
          ))}
@@ -50,7 +52,7 @@ const CyberArena: React.FC<CyberArenaProps> = ({ variant = 'normal' }) => {
             initial={{ x: '-100%', y: `${20 * i}%` }}
             animate={{ x: '200%' }}
             transition={{ duration: 3, delay: i * 0.5, repeat: Infinity, ease: "linear" }}
-            className="h-[1px] w-full bg-gradient-to-r from-transparent via-blue-500 to-transparent blur-[1px]"
+            className={`h-[1px] w-full blur-[1px] ${variant === 'dashboard' ? 'bg-gradient-to-r from-transparent via-cyan-400 to-pink-500' : 'bg-gradient-to-r from-transparent via-blue-500 to-transparent'}`}
           />
         ))}
       </div>
@@ -59,7 +61,7 @@ const CyberArena: React.FC<CyberArenaProps> = ({ variant = 'normal' }) => {
       <ParticleSystem
         type="energy"
         count={30}
-        colors={['#6366f1', '#a855f7', '#06b6d4']}
+        colors={variant === 'dashboard' ? ['#00E5FF', '#FF007F', '#38BDF8'] : ['#6366f1', '#a855f7', '#06b6d4']}
         speed={1.5}
         opacity={variant === 'win' ? 0.8 : 0.4}
       />

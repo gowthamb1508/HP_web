@@ -15,6 +15,7 @@ import {
 interface GameSelectionProps {
   onBack: () => void
   onSelectGame: (gameId: string) => void
+  embedded?: boolean
 }
 
 const GAMES = [
@@ -30,13 +31,13 @@ const GAMES = [
   { id: 'balloon', name: 'Balloon Pop', icon: <LuDices />, color: 'from-pink-500 to-rose-700', description: 'Festive target practice' },
 ]
 
-const GameSelection = ({ onBack, onSelectGame }: GameSelectionProps) => {
+const GameSelection = ({ onBack, onSelectGame, embedded = false }: GameSelectionProps) => {
   return (
     <motion.div
       initial={{ opacity: 0, x: 100 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -100 }}
-      className="fixed inset-0 z-50 bg-[#020617] overflow-y-auto p-6"
+      className={`${embedded ? 'relative min-h-full' : 'fixed inset-0 z-50'} bg-[#020617] overflow-y-auto p-6`}
     >
       {/* Background Decor */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/5 blur-[120px] rounded-full -z-10" />
@@ -44,12 +45,14 @@ const GameSelection = ({ onBack, onSelectGame }: GameSelectionProps) => {
 
       <div className="max-w-7xl mx-auto">
         <header className="flex items-center justify-between mb-16 pt-4">
-          <button
-            onClick={onBack}
-            className="w-14 h-14 flex items-center justify-center glass-card rounded-2xl hover:bg-white/10 transition-all border border-white/5 shadow-2xl"
-          >
-            <FaArrowLeft className="text-slate-400" />
-          </button>
+          {embedded ? <div className="w-14 h-14" /> : (
+            <button
+              onClick={onBack}
+              className="w-14 h-14 flex items-center justify-center glass-card rounded-2xl hover:bg-white/10 transition-all border border-white/5 shadow-2xl"
+            >
+              <FaArrowLeft className="text-slate-400" />
+            </button>
+          )}
           <div className="text-center">
             <h2 className="text-5xl font-black italic tracking-tighter text-white">ARENA SELECT</h2>
             <p className="text-blue-400 font-black tracking-[0.3em] uppercase text-[10px] mt-1">Season 04 Active</p>

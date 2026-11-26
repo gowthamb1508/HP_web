@@ -4,6 +4,8 @@ class AudioManager {
   private music: Howl | null = null
   private sfx: { [key: string]: Howl } = {}
   private musicVolume: number = 0.5
+  private sfxVolume: number = 0.7
+  private muted: boolean = false
 
   constructor() {
     this.sfx.click = new Howl({ src: ['https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3'] })
@@ -12,26 +14,38 @@ class AudioManager {
     this.sfx.unlock = new Howl({ src: ['https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.mp3'] })
     this.sfx.score = new Howl({ src: ['https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3'] })
 
-    this.music = new Howl({
-      src: ['https://assets.mixkit.co/active_storage/sfx/123/123-preview.mp3'],
-      loop: true,
-      volume: this.musicVolume
-    })
+    // Background music is intentionally disabled until the app has an approved soundtrack.
   }
 
   setMusicVolume(vol: number) {
     this.musicVolume = vol
-    if (this.music) this.music.volume(vol)
+    if (this.music) {
+      this.music.volume(this.muted ? 0 : vol)
+      if (vol === 0) this.stopMusic()
+    }
   }
 
   setSfxVolume(vol: number) {
-    Object.values(this.sfx).forEach(sound => sound.volume(vol))
+    this.sfxVolume = vol
+    Object.values(this.sfx).forEach(sound => sound.volume(this.muted ? 0 : vol))
+  }
+
+  setMuted(muted: boolean) {
+    this.muted = muted
+
+    if (this.music) {
+      this.music.volume(muted ? 0 : this.musicVolume)
+      if (muted) this.stopMusic()
+    }
+
+    Object.values(this.sfx).forEach(sound => {
+      sound.volume(muted ? 0 : this.sfxVolume)
+      if (muted) sound.stop()
+    })
   }
 
   playMusic() {
-    if (this.music && !this.music.playing()) {
-      this.music.play()
-    }
+    this.stopMusic()
   }
 
   stopMusic() {
@@ -39,7 +53,7 @@ class AudioManager {
   }
 
   playSfx(name: string) {
-    if (this.sfx[name]) {
+    if (!this.muted && this.sfx[name]) {
       this.sfx[name].play()
     }
   }

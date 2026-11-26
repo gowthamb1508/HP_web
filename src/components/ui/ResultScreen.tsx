@@ -3,11 +3,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { LuZap, LuCoins, LuShare2, LuRotateCcw, LuAward } from 'react-icons/lu';
 import { FaHome } from 'react-icons/fa';
 import Lottie from 'lottie-react';
+import confetti from 'canvas-confetti';
 import { audioManager } from '../../services/audio';
 
 interface Stat {
   label: string;
   value: string | number;
+  icon?: React.ReactNode;
 }
 
 interface ResultScreenProps {
@@ -60,6 +62,40 @@ const ResultScreen: React.FC<ResultScreenProps> = ({
     return () => clearTimeout(timer);
   }, [isVictory]);
 
+  useEffect(() => {
+    if (!isVictory) return
+
+    const duration = 4500
+    const endTime = Date.now() + duration
+    const interval = window.setInterval(() => {
+      const remaining = endTime - Date.now()
+      if (remaining <= 0) {
+        window.clearInterval(interval)
+        return
+      }
+
+      const particleCount = Math.max(12, 45 * (remaining / duration))
+      confetti({
+        particleCount,
+        spread: 75,
+        startVelocity: 42,
+        origin: { x: 0.08, y: 0.62 },
+        colors: ['#facc15', '#ffffff', '#38bdf8', '#a855f7'],
+        zIndex: 300,
+      })
+      confetti({
+        particleCount,
+        spread: 75,
+        startVelocity: 42,
+        origin: { x: 0.92, y: 0.62 },
+        colors: ['#facc15', '#ffffff', '#38bdf8', '#a855f7'],
+        zIndex: 300,
+      })
+    }, 250)
+
+    return () => window.clearInterval(interval)
+  }, [isVictory])
+
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#020617]/90 backdrop-blur-xl overflow-hidden">
       {/* Stadium Background Theme */}
@@ -92,6 +128,16 @@ const ResultScreen: React.FC<ResultScreenProps> = ({
                  {title}
                </h1>
                <div className="h-1.5 w-48 bg-gradient-to-r from-transparent via-white/20 to-transparent mx-auto mt-4" />
+               {isVictory && (
+                 <motion.p
+                   initial={{ opacity: 0, y: 16, scale: 0.85 }}
+                   animate={{ opacity: 1, y: [0, -4, 0], scale: [1, 1.04, 1] }}
+                   transition={{ delay: 0.35, duration: 1.8, repeat: Infinity, repeatType: 'reverse' }}
+                   className="mt-5 text-lg md:text-2xl font-black italic uppercase tracking-[0.18em] text-gold-400 drop-shadow-[0_0_24px_rgba(250,204,21,0.7)]"
+                 >
+                   Congratulations, {winner.name}!
+                 </motion.p>
+               )}
             </motion.div>
 
             {/* Winner MVP Badge */}
@@ -176,8 +222,9 @@ const ResultScreen: React.FC<ResultScreenProps> = ({
                    initial={{ opacity: 0, scale: 0.8 }}
                    animate={{ opacity: 1, scale: 1 }}
                    transition={{ delay: 1.5 + (i * 0.1) }}
-                   className="glass-card p-5 rounded-3xl border border-white/5 bg-white/[0.02]"
+                   className="glass-card p-5 rounded-3xl border border-white/5 bg-white/[0.02] flex flex-col items-center justify-center text-center"
                  >
+                    {stat.icon && <div className="text-xl text-blue-500 mb-2">{stat.icon}</div>}
                     <div className="text-[9px] font-black text-slate-500 tracking-widest uppercase mb-1">{stat.label}</div>
                     <div className="text-2xl font-black italic text-white tracking-tighter">{stat.value}</div>
                  </motion.div>
